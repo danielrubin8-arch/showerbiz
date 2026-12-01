@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://miklachon-tlv.co.il/sitemap.xml

@@ -31,3 +31,11 @@ python -m http.server 5173
 - את סרגל הטיוטה הצהוב (`draft-banner`) מוחקים.
 - שכבת האבנית על הזכוכית (`assets/img/hero-limescale.webp`) מצוירת. אם יהיו תמונות לפני/אחרי אמיתיות, אפשר להחליף.
 - התמונה של סתיו בתחנה "מי מגיע": `assets/img/stav-face.*` (חיתוך ריבועי מהסלפי ששלח).
+
+## העלאה לאוויר
+
+- `sh scripts/build.sh` בונה את `dist/` עם קבצי האתר בלבד (בלי `plan.html`, `versions/`, `references/`, `scrollcraft/`).
+- Cloudflare Pages: Build command `sh scripts/build.sh`, Build output directory `dist`.
+- `_headers`: כותרות אבטחה (Cloudflare Pages קורא אותו). `robots.txt` ו-`sitemap.xml` בשורש.
+- הדומיין `miklachon-tlv.co.il` כתוב ב-`index.html` (canonical, og, JSON-LD), ב-`robots.txt` וב-`sitemap.xml`. אם הוא משתנה, מחליפים בכל המקומות.
+- `docs/PROMPT_google-business-profile.md`: פרומפט שסתיו מדביק לקלוד כדי להקים את פרופיל העסק בגוגל.
