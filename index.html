@@ -7,14 +7,14 @@
 <meta name="description" content="ניקוי יסודי של מקלחונים וחדרי רחצה בכל תל אביב: אבנית, עובש, רובה וסיליקון. מצלמים את המקלחון, שולחים בוואטסאפ ומקבלים מחיר.">
 <meta name="theme-color" content="#f7f6f3">
 <!-- כתובת האתר הסופית: אם הדומיין משתנה, מחליפים כאן, ב-robots.txt וב-sitemap.xml -->
-<link rel="canonical" href="https://miklachon-tlv.co.il/">
+<link rel="canonical" href="https://miklachon-tlv.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="מקלחון תל אביב">
 <meta property="og:title" content="מקלחון תל אביב · ניקוי מקלחונים וחדרי רחצה">
 <meta property="og:description" content="ניקוי יסודי של מקלחונים בכל תל אביב. מצלמים את המקלחון, שולחים בוואטסאפ ומקבלים הערכת מחיר.">
-<meta property="og:url" content="https://miklachon-tlv.co.il/">
-<meta property="og:image" content="https://miklachon-tlv.co.il/assets/img/og-share.jpg">
+<meta property="og:url" content="https://miklachon-tlv.com/">
+<meta property="og:image" content="https://miklachon-tlv.com/assets/img/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="הלוגו של מקלחון תל אביב לצד מקלחון נקי">
@@ -26,10 +26,10 @@
   "name": "מקלחון תל אביב",
   "alternateName": "miklachon.tlv",
   "description": "ניקוי יסודי של מקלחונים וחדרי רחצה בכל תל אביב.",
-  "url": "https://miklachon-tlv.co.il/",
+  "url": "https://miklachon-tlv.com/",
   "telephone": "+972-54-392-2502",
-  "image": "https://miklachon-tlv.co.il/assets/img/og-share.jpg",
-  "logo": "https://miklachon-tlv.co.il/assets/img/logo-icon-256.png",
+  "image": "https://miklachon-tlv.com/assets/img/og-share.jpg",
+  "logo": "https://miklachon-tlv.com/assets/img/logo-icon-256.png",
   "priceRange": "₪450-₪600",
   "areaServed": { "@type": "City", "name": "תל אביב-יפו" },
   "founder": { "@type": "Person", "name": "סתיו גוטפריד" },
@@ -225,6 +225,9 @@ html, body { background: var(--marble); }
 .snap::backdrop { background: rgb(15 39 66 / 0.45); }
 .snap img { width: 100%; max-height: 46svh; object-fit: cover; border-radius: 16px; margin-block-end: 14px; }
 .snap p { font-size: 0.95rem; color: var(--color-ink-soft); margin-block: 6px 14px; }
+.sheet__privacy { font-size: 0.88rem; line-height: 1.55; color: var(--color-ink-soft); margin: 0; }
+.snap .snap__note { font-size: 12px; color: var(--color-muted); margin-block: 12px 0; }
+#snap-send[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
 
 /* ---------- דסקטופ: הבמה חלון לאורך, הטקסט לצידה ---------- */
 @media (min-width: 960px) {
@@ -358,13 +361,13 @@ html, body { background: var(--marble); }
 
 <dialog class="snap" id="snap" aria-labelledby="snap-h">
   <img id="snap-img" alt="התמונה שצילמתם">
-  <h2 id="snap-h" class="h3">לשלוח את התמונה?</h2>
-  <p>בחלון שייפתח בחרו בוואטסאפ. נחזור אליכם עם הערכת מחיר.</p>
+  <h2 id="snap-h" class="h3">לשלוח לסתיו?</h2>
+  <p id="snap-status" role="status">מכינים את התמונה…</p>
   <div class="btn-row" style="justify-content:center">
-    <button class="btn btn--wa" type="button" id="snap-send"><svg class="icon"><use href="#i-wa"/></svg>שליחה</button>
+    <a class="btn btn--wa" id="snap-send" aria-disabled="true" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>שליחה בוואטסאפ</a>
     <button class="btn btn--outline" type="button" id="snap-retake">צילום מחדש</button>
-    <a class="btn btn--wa" id="snap-wa" data-wa="היי, אשמח להצעת מחיר לניקוי המקלחון. אשלח תמונה כאן." hidden>פתיחת וואטסאפ</a>
   </div>
+  <p class="snap__note">התמונה נשמרת עד 30 יום, רק כדי שסתיו יוכל לראות אותה ולתת הערכת מחיר.</p>
 </dialog>
 
 <dialog class="sheet" id="info" aria-labelledby="info-h">
@@ -383,6 +386,8 @@ html, body { background: var(--marble); }
     <ul class="tags"><li class="tag tag--main">כל תל אביב</li></ul>
     <h3>ימי עבודה</h3>
     <div class="hours"><span>ראשון עד חמישי</span><span>בתיאום</span><span>שישי</span><span>עד 14:00</span></div>
+    <h3>פרטיות</h3>
+    <p class="sheet__privacy">האתר לא אוסף פרטים אישיים. תמונה שנשלחת דרך כפתור הצילום נשמרת עד 30 יום, כדי שסתיו יוכל לתת הערכת מחיר, ואז נמחקת אוטומטית. השיחה עצמה מתנהלת בוואטסאפ.</p>
     <h3>יצירת קשר</h3>
     <div class="btn-row"><a class="btn btn--wa" data-wa><svg class="icon"><use href="#i-wa"/></svg>וואטסאפ</a><a class="btn btn--outline" data-tel><svg class="icon"><use href="#i-phone"/></svg><span data-phone-text></span></a></div>
     <p class="sheet__note">טיוטה: מה שמסומן בצהוב הוא דוגמה ויוחלף בפרטים אמיתיים. <a href="plan.html">התוכנית והגרסאות</a></p>
@@ -539,36 +544,70 @@ html, body { background: var(--marble); }
   const input = document.getElementById("snap-input");
   const snap = document.getElementById("snap");
   const snapImg = document.getElementById("snap-img");
+  // מצלמים, התמונה מוקטנת ועולה לשרת שלנו, ואז נפתח הצ'אט עם סתיו עם קישור לתמונה.
+  // הלקוח לא צריך לחפש את סתיו באנשי הקשר. אם ההעלאה נכשלת: צ'אט רגיל, והתמונה מצורפת ידנית.
+  const sendBtn = document.getElementById("snap-send");
+  const status = document.getElementById("snap-status");
   const touch = matchMedia("(pointer: coarse)").matches;
-  let canShareFiles = false;
-  try { canShareFiles = !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] })); } catch (e) {}
-  // מסלול המצלמה רק כשהדף פתוח ישירות (לא בתוך מסגרת) ושיתוף קבצים נתמך; אחרת הכפתור הוא קישור וואטסאפ רגיל
   const framed = window.top !== window.self;
-  const cameraFlow = touch && canShareFiles && !framed;
+  const host = location.hostname;
+  const uploadHost = (BUSINESS.photoHosts || []).some((h) => (h.startsWith(".") ? host.endsWith(h) : host === h));
+  const cameraFlow = touch && !framed && uploadHost && !!window.fetch;
   if (!cameraFlow) document.querySelectorAll("[data-shutter-label]").forEach((el) => (el.textContent = "שלחו תמונה בוואטסאפ"));
 
-  let file = null;
+  let run = 0;
   document.querySelectorAll("[data-shutter]").forEach((b) => b.addEventListener("click", (e) => {
     if (!cameraFlow) return;            // הקישור לוואטסאפ עושה את העבודה
-    e.preventDefault(); input.click();
+    e.preventDefault(); input.value = ""; input.click();
   }));
-  input.addEventListener("change", () => {
-    file = input.files && input.files[0];
-    if (!file) return;
-    snapImg.src = URL.createObjectURL(file);
-    document.getElementById("snap-wa").hidden = true;
-    snap.showModal();
-  });
-  document.getElementById("snap-retake").addEventListener("click", () => { snap.close(); input.value = ""; input.click(); });
-  document.getElementById("snap-send").addEventListener("click", async () => {
+
+  // מקטינים לצלע ארוכה של 1600 פיקסלים, JPEG: תמונה של כמה מגה הופכת לכמה מאות קילו
+  async function shrink(file) {
+    const url = URL.createObjectURL(file);
     try {
-      await navigator.share({ files: [file], text: "היי, זה המקלחון שלי. אשמח להצעת מחיר." });
-      snap.close();
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k);
+      c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("toBlob"))), "image/jpeg", 0.82));
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  function ready(href, text) {
+    sendBtn.href = href;
+    sendBtn.setAttribute("aria-disabled", "false");
+    status.textContent = text;
+  }
+
+  input.addEventListener("change", async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const mine = ++run;
+    snapImg.src = URL.createObjectURL(file);
+    sendBtn.removeAttribute("href");
+    sendBtn.setAttribute("aria-disabled", "true");
+    status.textContent = "מעלים את התמונה…";
+    if (!snap.open) snap.showModal();
+    try {
+      const blob = await shrink(file);
+      const r = await fetch("/api/photo", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: blob });
+      if (!r.ok) throw new Error("upload " + r.status);
+      const { id } = await r.json();
+      if (mine !== run) return;
+      const link = `${location.origin}/p/${id}`;
+      ready(waLink(`היי סתיו, זה המקלחון שלי. אשמח להערכת מחיר.\n${link}`), "התמונה מוכנה. לחצו ושלחו לסתיו בוואטסאפ.");
     } catch (e) {
-      if (e && e.name === "AbortError") return;
-      document.getElementById("snap-wa").hidden = false;   // שיתוף נכשל: קישור רגיל
+      if (mine !== run) return;
+      ready(waLink("היי סתיו, אשמח להערכת מחיר לניקוי המקלחון. מצרף תמונה."), "לא הצלחנו להעלות את התמונה. בצ'אט שייפתח, צרפו אותה דרך כפתור המצלמה של וואטסאפ.");
     }
   });
+  sendBtn.addEventListener("click", () => setTimeout(() => snap.close(), 300));
+  document.getElementById("snap-retake").addEventListener("click", () => { input.value = ""; input.click(); });
+  snap.addEventListener("click", (e) => { if (e.target === snap) snap.close(); });
 
   /* ---------- גיליון המידע ---------- */
   const info = document.getElementById("info");

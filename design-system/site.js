@@ -11,6 +11,9 @@ const BUSINESS = {
   phoneDisplay: "054-392-2502",
   phoneIntl: "972543922502",
   waText: "היי, אשמח להצעת מחיר לניקוי מקלחון",
+  // העלאת תמונה לשרת (functions/api/photo.js) עובדת רק באתרים האלה, שרצים על Cloudflare.
+  // בכל מקום אחר כפתור הצילום פותח וואטסאפ רגיל.
+  photoHosts: ["miklachon-tlv.com", "www.miklachon-tlv.com", ".pages.dev", "localhost", "127.0.0.1"],
 };
 
 const ICONS = {

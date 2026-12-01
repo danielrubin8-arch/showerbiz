@@ -37,5 +37,7 @@ python -m http.server 5173
 - `sh scripts/build.sh` בונה את `dist/` עם קבצי האתר בלבד (בלי `plan.html`, `versions/`, `references/`, `scrollcraft/`).
 - Cloudflare Pages: Build command `sh scripts/build.sh`, Build output directory `dist`.
 - `_headers`: כותרות אבטחה (Cloudflare Pages קורא אותו). `robots.txt` ו-`sitemap.xml` בשורש.
-- הדומיין `miklachon-tlv.co.il` כתוב ב-`index.html` (canonical, og, JSON-LD), ב-`robots.txt` וב-`sitemap.xml`. אם הוא משתנה, מחליפים בכל המקומות.
+- הדומיין `miklachon-tlv.com` כתוב ב-`index.html` (canonical, og, JSON-LD), ב-`robots.txt` וב-`sitemap.xml`. אם הוא משתנה, מחליפים בכל המקומות.
 - `docs/PROMPT_google-business-profile.md`: פרומפט שסתיו מדביק לקלוד כדי להקים את פרופיל העסק בגוגל.
+- `functions/`: שתי פונקציות של Cloudflare Pages. `api/photo.js` מקבל את התמונה מכפתור הצילום ושומר אותה ב-R2 (binding בשם `PHOTOS`). `p/[id].js` מציג אותה בקישור שנשלח לסתיו בוואטסאפ. התמונות נמחקות אחרי 30 יום. העלאת התמונה פעילה רק בכתובות שב-`BUSINESS.photoHosts` (`design-system/site.js`). בכל כתובת אחרת הכפתור פותח וואטסאפ רגיל.
+- `docs/SETUP_cloudflare.md`: מה סתיו עושה פעם אחת כדי להעלות את האתר לדומיין: Cloudflare, ‏Hostinger, ‏R2, ‏Search Console.
